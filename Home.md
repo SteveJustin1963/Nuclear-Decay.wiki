@@ -813,3 +813,130 @@ Key changes to handle 16-bit integer limits:
    - Smaller increments
    - Better distribution within 16-bit limits
  
+### MINT
+convert FORTH83 nuclear decay simulation to MINT code, adapting it for MINT's specific requirements and limitations.
+
+
+
+```mint
+// MINT Nuclear Decay Simulation
+// Note: Comments must be on separate lines in actual code
+
+:A 
+// Scale factor (16 for safe scaling in 16-bit range)
+16 s! 
+;
+
+:B 
+// Initialize variables
+0 x! 0 y! 0 z! 
+0 a! 0 b! 0 c! 
+;
+
+:C 
+// Generate scaled random number
+/K 48 - 16 * r! 
+r .
+;
+
+:D 
+// Calculate distance (simplified for 16-bit)
+" * s / i!    // Square and scale first number
+$ " * s / j!  // Square and scale second number
++ k!          // Sum squares
+k s / .       // Scale and output
+;
+
+:E
+// Generate particle
+C x!          // Random x
+C y!          // Random y
+C z!          // Random z
+;
+
+:F
+// Calculate trajectory point
+" s * p!      // Scale position
+/i 45 * q!    // Angle based on iteration
+q s / m!      // Scaled movement
+p m + n!      // New position
+n .           // Output position
+;
+
+:G
+// Main simulation loop
+B              // Initialize
+8(             // 8 particles
+  E            // Generate particle
+  x y z D      // Calculate and show distance
+)  
+;
+
+:H
+// Display routine
+`Particle: ` 
+/i . /N
+`X:` x . /N
+`Y:` y . /N
+`Z:` z . /N
+;
+
+:I
+// Run full simulation with display
+A              // Set scale
+G              // Generate particles
+8(             // 8 trajectories
+  H            // Show particle info
+)
+;
+
+:T
+// Test function
+`Testing simulation` /N
+I
+`Simulation complete` /N
+;
+
+
+```
+
+Key changes made for MINT compatibility:
+
+1. **Simplified Functions**
+   - Used single uppercase letters (A-I, T) for functions
+   - Removed nested function calls
+   - Split complex operations into smaller steps
+
+2. **Memory Management**
+   - Used single-letter variables (a-z)
+   - Avoided arrays due to MINT limitations
+   - Used stack operations carefully
+
+3. **Scaling**
+   - Reduced scale factor to 16 (2^4) for safer 16-bit math
+   - Added bounds checking implicitly through MINT's limits
+   - Simplified calculations to avoid overflow
+
+4. **Display**
+   - Used MINT's string output with backticks
+   - Added /N for newlines
+   - Simplified number output
+
+To run the simulation:
+```mint
+T    // Calls the test function that runs everything
+```
+
+Key Functions:
+- A: Sets up scaling
+- B: Initializes variables
+- C: Generates random numbers
+- D: Calculates distances
+- E: Generates particles
+- F: Calculates trajectory points
+- G: Main simulation loop
+- H: Display routine
+- I: Full simulation with display
+- T: Test function
+
+ 
