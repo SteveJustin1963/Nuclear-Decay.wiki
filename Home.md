@@ -181,6 +181,20 @@ fprintf('Max Distance: %d\n', max(distances));
 print('integer_nuclear_decay_sim.png', '-dpng');
 
 ```
+
+Output
+Integer Statistics:
+Max X: 5132, Min X: -3470
+Max Y: 4653, Min Y: -4211
+Max Z: 4753, Min Z: -7565
+Max Distance: 252
+warning: print: 'gs' (Ghostscript) binary is not available.  Many formats may not be available
+
+[Execution complete with exit code 0]
+
+![image](https://github.com/user-attachments/assets/a0b1dca3-c082-4d5c-827d-272fe077b51c)
+
+
 ### forth
 
 convert MATLAB nuclear decay simulation to Forth, focusing on maintaining the 16-bit integer mathematics while adapting to Forth's stack-based paradigm.
