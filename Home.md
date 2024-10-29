@@ -1,4 +1,5 @@
-### convert the simulation code to 16-bit signed integers (range -32,768 to 32,767) with integer-based logic.
+### convert 16bit signed
+to 16-bit signed integers -32,768 to 32,767 with integer-based logic.
 
 
 Key changes made for integer-based implementation:
